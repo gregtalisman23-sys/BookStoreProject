@@ -1,0 +1,78 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #22c55e;
+  --danger: #ef4444;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 24px; border-bottom: 1px solid #1f2937;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+.controls {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-bottom: 16px;
+}
+
+.controls input, .controls select {
+  padding: 10px; border-radius: 8px; border: 1px solid #1f2937; background: #0b1220; color: var(--text);
+}
+
+.books-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+}
+
+.book-card {
+background: var(--card); border: 1px solid #1f2937; border-radius: 12px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+
+.book-cover {
+  width: 100%; height: 180px; object-fit: cover; background: #0b1220;
+}
+
+.book-body { padding: 12px; display: grid; gap: 6px; }
+.book-title { font-weight: 600; }
+.book-author, .book-meta { color: var(--muted); font-size: 0.92rem; }
+.book-price { font-size: 1rem; font-weight: 600; }
+
+.card-actions { margin-top: 8px; display: flex; gap: 8px; }
+.button {
+  padding: 8px 10px; border-radius: 8px; border: 1px solid #1f2937; background: #0b1220; color: var(--text);
+  cursor: pointer; transition: transform 0.05s ease-in-out;
+}
+.button:hover { transform: translateY(-1px); }
+.button.primary { background: var(--accent); border-color: var(--accent); color: #04120a; font-weight: 600; }
+.button.danger { background: var(--danger); border-color: var(--danger); color: #180808; font-weight: 600; }
+
+.modal.hidden { display: none; }
+.modal {
+  position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,0.6);
+}
+.modal-content {
+  width: 95%; max-width: 700px; background: var(--card); border: 1px solid #1f2937; border-radius: 12px; overflow: hidden;
+}
+.modal-header, .modal-footer { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #1f2937; }
+.modal-footer { border-top: 1px solid #1f2937; border-bottom: none; }
+
+.cart-items { max-height: 50vh; overflow: auto; padding: 12px 16px; display: grid; gap: 10px; }
+.cart-item { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; align-items: center; }
+.cart-item-title { font-weight: 600; }
+.cart-item-actions { display: flex; gap: 6px; }
+@media (max-width: 640px) {
+  .controls { grid-template-columns: 1fr; }
+  .cart-item { grid-template-columns: 1fr 1fr; }
+}

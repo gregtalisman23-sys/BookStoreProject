@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Book Store</h1>
+    <div class="cart-summary">
+      <button id="viewCartBtn" aria-label="View cart">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <input type="text" id="searchInput" placeholder="Search by title or author..." />
+      <select id="categoryFilter">
+        <option value="">All Categories</option>
+        <option value="Programming">Programming</option>
+        <option value="Productivity">Productivity</option>
+        <option value="Data">Data</option>
+      </select>
+      <select id="sortSelect">
+        <option value="">Sort</option>
+        <option value="priceAsc">Price: Low to High</option>
+        <option value="priceDesc">Price: High to Low</option>
+        <option value="yearDesc">Newest</option>
+        <option value="yearAsc">Oldest</option>
+      </select>
+    </section>
+
+    <section id="booksList" class="books-list">
+      <!-- Books render here -->
+    </section>
+<section id="cartModal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <header class="modal-header">
+          <h2>Your Cart</h2>
+          <button id="closeCartBtn" aria-label="Close cart">✖</button>
+        </header>
+        <div id="cartItems" class="cart-items"></div>
+        <footer class="modal-footer">
+          <div class="total">
+            Total: $<span id="cartTotal">0.00</span>
+          </div>
+          <button id="clearCartBtn">Clear Cart</button>
+          <button id="checkoutBtn">Checkout</button>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
